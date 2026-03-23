@@ -1,0 +1,255 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+// Changelog data — newest first
+const releases = [
+  {
+    version: "1.3.0",
+    date: "2026-03-19",
+    tag: "Latest",
+    tagColor: "hsl(265,85%,65%)",
+    changes: {
+      new: [
+        "Multi-file upload — select and upload multiple files simultaneously from the device gallery",
+        "Upload progress tracking with per-file status",
+        "SharedFlow-based upload completion events for reliable UI updates",
+      ],
+      improved: [
+        "Extracted bucket resolution into a shared helper to reduce duplication",
+        "FilesViewModel now uses a single unified uploadFiles path",
+      ],
+      fixed: [
+        "Fixed occasional crash when navigating back during an active upload",
+      ]
+    }
+  },
+  {
+    version: "1.2.0",
+    date: "2026-03-18",
+    tag: "Stable",
+    tagColor: "hsl(143,70%,45%)",
+    changes: {
+      new: [
+        "Full-screen photo viewer with pinch-to-zoom (momentum physics)",
+        "Full-screen video viewer powered by ExoPlayer with adaptive buffering",
+        "Delete mode in photo and video viewers",
+        "Play icon overlay on video thumbnails in the media grid",
+      ],
+      improved: [
+        "EXIF orientation is now applied automatically to all images",
+        "Smoother grid scrolling with composable-level thumbnail caching",
+        "FPS overlay available in debug builds for performance monitoring",
+      ],
+      fixed: [
+        "Fixed screen size insets now using WindowInfo.containerSize instead of Configuration.screenWidthDp",
+        "Resolved video player not releasing audio focus on back navigation",
+      ]
+    }
+  },
+  {
+    version: "1.1.0",
+    date: "2026-03-02",
+    tag: "Stable",
+    tagColor: "hsl(143,70%,45%)",
+    changes: {
+      new: [
+        "Advanced filtering — sort by date, name, or size",
+        "Year-based filter using a smooth bottom-sheet UI",
+        "Target bucket filter to scope browsing to a specific bucket",
+        "Glassmorphic UI elements throughout the app",
+      ],
+      improved: [
+        "Dark mode polish pass — consistent surface colors across all screens",
+        "Smoother transitions between screens using Compose navigation animations",
+      ],
+      fixed: [
+        "Fixed sync status messages not reflecting current state correctly",
+      ]
+    }
+  },
+  {
+    version: "1.0.0",
+    date: "2026-02-15",
+    tag: "Initial Release",
+    tagColor: "hsl(215,90%,60%)",
+    changes: {
+      new: [
+        "Connect to AWS S3 with Access Key ID and Secret Access Key",
+        "Custom endpoint support for Backblaze B2, MinIO, Cloudflare R2",
+        "Target bucket override for limited-access IAM users",
+        "Browse buckets and folders, create directories, delete items",
+        "Photo and video media grid with lazy loading",
+        "Dynamic color theming and dark mode support (Jetpack Compose)",
+        "Credentials stored securely on-device — zero server involvement",
+      ],
+      improved: [],
+      fixed: []
+    }
+  }
+];
+---
+
+<Layout title="Changelog | S3 Manager" description="Release history, updates, and bug fixes for S3 Manager.">
+  <Navbar />
+
+  <div style="min-height: 100vh; padding-top: 68px; position: relative; overflow-x: hidden;">
+
+    <!-- Background orbs -->
+    <div class="orb orb-cyan" style="width: 400px; height: 400px; top: -60px; right: -120px; opacity: 0.25; position: fixed; pointer-events: none;"></div>
+    <div class="orb orb-purple" style="width: 350px; height: 350px; bottom: 50px; left: -100px; opacity: 0.2; position: fixed; pointer-events: none;"></div>
+
+    <div style="max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem 6rem; position: relative; z-index: 1;">
+
+      <!-- Page Header -->
+      <div style="margin-bottom: 4rem; padding-bottom: 2rem; border-bottom: 1px solid hsla(260,50%,70%,0.12);">
+        <div class="section-badge" style="margin-bottom: 1rem;">📋 Changelog</div>
+        <h1 style="font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.02em; margin: 0 0 1rem;">
+          What's <span class="gradient-text">New.</span>
+        </h1>
+        <p style="color: hsl(220,15%,60%); font-size: 1.05rem; line-height: 1.7; max-width: 600px; margin: 0;">
+          A complete record of all releases, improvements, and bug fixes. All dates are in YYYY-MM-DD format.
+        </p>
+      </div>
+
+      <!-- Timeline -->
+      <div style="position: relative;">
+
+        {releases.map((release, ri) => (
+          <div class="release-block" id={`v${release.version}`}>
+
+            <!-- Version header -->
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+              <div style="position: relative;">
+                <!-- Timeline dot -->
+                <div style="width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, hsl(265,85%,65%), hsl(215,90%,60%)); box-shadow: 0 0 12px hsla(265,85%,65%,0.5); flex-shrink: 0;"></div>
+              </div>
+              <h2 style={`font-family: 'Outfit', sans-serif; font-size: 1.6rem; font-weight: 800; margin: 0; letter-spacing: -0.02em; color: hsl(220,20%,95%);`}>
+                v{release.version}
+              </h2>
+              <span style={`padding: 0.25rem 0.85rem; border-radius: 9999px; font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 700; background: ${release.tagColor}1a; border: 1px solid ${release.tagColor}40; color: ${release.tagColor};`}>
+                {release.tag}
+              </span>
+              <span style="margin-left: auto; font-size: 0.85rem; color: hsl(220,15%,45%); font-variant-numeric: tabular-nums;">{release.date}</span>
+            </div>
+
+            <!-- Changes card -->
+            <div class="glass-card" style="border-radius: 1.25rem; padding: 2rem; margin-bottom: 3rem; margin-left: 1.8rem;">
+
+              {release.changes.new.length > 0 && (
+                <div style="margin-bottom: 1.5rem;">
+                  <div class="change-category" style="color: hsl(143,70%,60%); border-color: hsla(143,70%,60%,0.2); background: hsla(143,70%,60%,0.06);">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    New
+                  </div>
+                  <ul class="change-list">
+                    {release.changes.new.map(item => (
+                      <li>
+                        <span class="change-dot" style="background: hsl(143,70%,55%);"></span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {release.changes.improved.length > 0 && (
+                <div style="margin-bottom: 1.5rem;">
+                  <div class="change-category" style="color: hsl(215,90%,70%); border-color: hsla(215,90%,70%,0.2); background: hsla(215,90%,70%,0.06);">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                    Improved
+                  </div>
+                  <ul class="change-list">
+                    {release.changes.improved.map(item => (
+                      <li>
+                        <span class="change-dot" style="background: hsl(215,90%,65%);"></span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {release.changes.fixed.length > 0 && (
+                <div>
+                  <div class="change-category" style="color: hsl(38,90%,65%); border-color: hsla(38,90%,65%,0.2); background: hsla(38,90%,65%,0.06);">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    Fixed
+                  </div>
+                  <ul class="change-list">
+                    {release.changes.fixed.map(item => (
+                      <li>
+                        <span class="change-dot" style="background: hsl(38,90%,60%);"></span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+
+      </div>
+
+    </div>
+  </div>
+
+  <Footer />
+</Layout>
+
+<style>
+  .release-block {
+    position: relative;
+  }
+  /* Vertical timeline line */
+  .release-block:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 20px;
+    bottom: -1.5rem;
+    width: 1px;
+    background: linear-gradient(180deg, hsla(265,85%,65%,0.4), hsla(265,85%,65%,0.05));
+  }
+
+  .change-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.85rem;
+    border-radius: 9999px;
+    border: 1px solid;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.875rem;
+  }
+
+  .change-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .change-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    color: hsl(220,15%,65%);
+    line-height: 1.6;
+  }
+  .change-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 0.55rem;
+  }
+</style>

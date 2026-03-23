@@ -1,0 +1,211 @@
+---
+// AppShowcase / Interactive Section
+---
+
+<section id="showcase" style="position: relative; padding: 7rem 0; overflow: hidden;">
+
+  <div class="orb orb-blue" style="width: 450px; height: 450px; top: -80px; left: -100px; opacity: 0.2;"></div>
+
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1;">
+
+    <!-- Header -->
+    <div class="reveal" style="text-align: center; margin-bottom: 4.5rem;">
+      <div class="section-badge">📱 App Showcase</div>
+      <h2 style="font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.02em; margin: 0.5rem 0 1rem;">
+        Built for the Way<br/>
+        <span class="gradient-text">You Actually Use the Cloud.</span>
+      </h2>
+      <p style="color: hsl(220,15%,60%); font-size: 1.1rem; max-width: 560px; margin: 0 auto; line-height: 1.7;">
+        Tap through to see how each feature comes together in a polished, native Android experience.
+      </p>
+    </div>
+
+    <!-- Tab Switcher -->
+    <div class="reveal" style="display: flex; justify-content: center; margin-bottom: 3rem;">
+      <div style="display: flex; gap: 0.5rem; padding: 0.4rem; background: hsla(230,25%,10%,0.8); border: 1px solid hsla(260,50%,70%,0.12); border-radius: 9999px; backdrop-filter: blur(12px);">
+        <button class="tab-btn active" data-tab="media" style="">📸 Media Gallery</button>
+        <button class="tab-btn" data-tab="upload">☁️ Upload</button>
+        <button class="tab-btn" data-tab="connect">🔑 Connect</button>
+      </div>
+    </div>
+
+    <!-- Showcase Panels -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+
+      <!-- Left: Feature Detail -->
+      <div>
+        <!-- Media Tab -->
+        <div class="tab-panel" id="panel-media">
+          <div class="reveal reveal-delay-1">
+            <div style="font-size: 3.5rem; margin-bottom: 1.5rem;">🖼️</div>
+            <h3 style="font-size: 1.9rem; font-family: 'Outfit', sans-serif; font-weight: 700; margin: 0 0 1rem; letter-spacing: -0.01em;">High-Performance Media Viewer</h3>
+            <p style="color: hsl(220,15%,60%); line-height: 1.8; margin: 0 0 2rem; font-size: 1.05rem;">Browse thousands of photos and videos without lag. The gallery renders with native performance using Compose's LazyGrid, with smart thumbnail caching and pre-fetching.</p>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.85rem;">
+              <li style="display: flex; align-items: center; gap: 0.75rem; color: hsl(220,15%,70%);">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: hsl(265,85%,65%); flex-shrink: 0;"></span>
+                Pinch-to-zoom with momentum physics
+              </li>
+              <li style="display: flex; align-items: center; gap: 0.75rem; color: hsl(220,15%,70%);">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: hsl(215,90%,60%); flex-shrink: 0;"></span>
+                ExoPlayer native video with adaptive streaming
+              </li>
+              <li style="display: flex; align-items: center; gap: 0.75rem; color: hsl(220,15%,70%);">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: hsl(190,90%,55%); flex-shrink: 0;"></span>
+                EXIF orientation correction automatically applied
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Upload Tab -->
+        <div class="tab-panel" id="panel-upload" style="display: none;">
+          <div class="reveal reveal-delay-1">
+            <div style="font-size: 3.5rem; margin-bottom: 1.5rem;">☁️</div>
+            <h3 style="font-size: 1.9rem; font-family: 'Outfit', sans-serif; font-weight: 700; margin: 0 0 1rem; letter-spacing: -0.01em;">Bulk Upload with Live Progress</h3>
+            <p style="color: hsl(220,15%,60%); line-height: 1.8; margin: 0 0 2rem; font-size: 1.05rem;">Select dozens of files from your device gallery and upload them all at once. Real-time progress tracking keeps you informed every step of the way.</p>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.85rem;">
+              <li style="display: flex; align-items: center; gap: 0.75rem; color: hsl(220,15%,70%);">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: hsl(265,85%,65%); flex-shrink: 0;"></span>
+                Select multiple files from the system picker
+              </li>
+              <li style="display: flex; align-items: center; gap: 0.75rem; color: hsl(220,15%,70%);">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: hsl(215,90%,60%); flex-shrink: 0;"></span>
+                Real-time per-file upload progress
+              </li>
+              <li style="display: flex; align-items: center; gap: 0.75rem; color: hsl(220,15%,70%);">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: hsl(190,90%,55%); flex-shrink: 0;"></span>
+                Automatic target bucket selection
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Connect Tab -->
+        <div class="tab-panel" id="panel-connect" style="display: none;">
+          <div class="reveal reveal-delay-1">
+            <div style="font-size: 3.5rem; margin-bottom: 1.5rem;">🔑</div>
+            <h3 style="font-size: 1.9rem; font-family: 'Outfit', sans-serif; font-weight: 700; margin: 0 0 1rem; letter-spacing: -0.01em;">Connect to Any S3 Provider</h3>
+            <p style="color: hsl(220,15%,60%); line-height: 1.8; margin: 0 0 2rem; font-size: 1.05rem;">Paste your Access Key ID and Secret. Advanced options let you set custom endpoints, regions, and a target bucket for restricted IAM users.</p>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.85rem;">
+              <li style="display: flex; align-items: center; gap: 0.75rem; color: hsl(220,15%,70%);">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: hsl(265,85%,65%); flex-shrink: 0;"></span>
+                AWS S3 with zero configuration
+              </li>
+              <li style="display: flex; align-items: center; gap: 0.75rem; color: hsl(220,15%,70%);">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: hsl(215,90%,60%); flex-shrink: 0;"></span>
+                Custom endpoint for Backblaze, MinIO, R2
+              </li>
+              <li style="display: flex; align-items: center; gap: 0.75rem; color: hsl(220,15%,70%);">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: hsl(190,90%,55%); flex-shrink: 0;"></span>
+                Credentials stored securely on-device only
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Visual Card -->
+      <div class="reveal reveal-delay-2" style="position: relative;">
+        <div class="glass-card" style="border-radius: 1.5rem; padding: 2.5rem; height: 380px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; overflow: hidden;">
+          
+          <!-- Inner glow -->
+          <div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, hsla(265,85%,65%,0.12), transparent 70%);"></div>
+
+          <!-- Simulated UI for each tab -->
+          <div class="showcase-visual" id="visual-media" style="width: 100%; position: relative; z-index: 1;">
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%;">
+              {Array.from({length: 9}).map((_, i) => (
+                <div style={`height: 80px; border-radius: 8px; background: linear-gradient(135deg, hsl(${200 + i*20},70%,${25+i*2}%), hsl(${220+i*15},60%,${20+i*3}%)); position: relative; overflow: hidden;`}>
+                  {i === 3 && <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="white" opacity="0.9"><polygon points="5,3 19,12 5,21"/></svg></div>}
+                </div>
+              ))}
+            </div>
+            <div style="margin-top: 12px; background: hsla(265,85%,65%,0.1); border: 1px solid hsla(265,85%,65%,0.2); border-radius: 8px; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 0.75rem; color: hsl(220,15%,60%);">my-photos-bucket</span>
+              <span style="font-size: 0.75rem; color: hsl(265,85%,70%);">1,245 items</span>
+            </div>
+          </div>
+
+          <div class="showcase-visual" id="visual-upload" style="display: none; width: 100%; position: relative; z-index: 1;">
+            <div style="background: hsla(215,90%,60%,0.08); border: 1px solid hsla(215,90%,60%,0.2); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem;">
+              <div style="font-size: 2rem; margin-bottom: 0.5rem;">☁️</div>
+              <div style="height: 8px; background: hsla(220,20%,30%,0.5); border-radius: 4px; overflow: hidden; margin-bottom: 0.5rem;">
+                <div style="height: 100%; width: 72%; background: linear-gradient(90deg, hsl(265,85%,65%), hsl(215,90%,60%)); border-radius: 4px;"></div>
+              </div>
+              <div style="font-size: 0.75rem; color: hsl(220,15%,60%);">Uploading 18 files… 72%</div>
+            </div>
+            {['vacation-2024-01.jpg', 'portrait-raw.dng', 'timelapse.mp4'].map(f => (
+              <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid hsla(260,30%,50%,0.1);">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: hsl(143,70%,50%); flex-shrink: 0;"></div>
+                <span style="font-size: 0.78rem; color: hsl(220,15%,65%);">{f}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="showcase-visual" id="visual-connect" style="display: none; width: 100%; position: relative; z-index: 1;">
+            {['Access Key ID', 'Secret Access Key', 'Region (optional)', 'Custom Endpoint'].map((label, i) => (
+              <div style={`margin-bottom: 0.75rem; ${i === 1 ? 'margin-bottom: 1rem;' : ''}`}>
+                <div style="font-size: 0.72rem; color: hsl(265,85%,70%); margin-bottom: 0.25rem; font-family: 'Outfit', sans-serif; font-weight: 500;">{label}</div>
+                <div style={`height: 36px; background: hsla(230,25%,14%,0.8); border: 1px solid ${i===0 ? 'hsla(265,85%,65%,0.4)' : 'hsla(260,30%,40%,0.2)'}; border-radius: 8px; display: flex; align-items: center; padding: 0 0.75rem;`}>
+                  <span style="font-size: 0.75rem; color: hsl(220,15%,45%); font-family: monospace;">{i===0 ? 'AKIA••••••••••••' : i===1 ? '••••••••••••••••••••' : i===2 ? 'us-east-1' : 's3.example.com'}</span>
+                </div>
+              </div>
+            ))}
+            <div style="height: 36px; background: linear-gradient(90deg, hsl(265,85%,50%), hsl(215,90%,55%)); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-top: 0.5rem;">
+              <span style="font-size: 0.82rem; font-weight: 600; font-family: 'Outfit', sans-serif; color: white;">Connect</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tab-btn {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.6rem 1.25rem;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    color: hsl(220,15%,60%);
+    transition: all 0.25s ease;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, hsl(265,85%,65%), hsl(215,90%,60%));
+    color: white;
+    box-shadow: 0 0 16px hsla(265,85%,65%,0.4);
+  }
+  .tab-btn:hover:not(.active) {
+    color: hsl(220,20%,90%);
+    background: hsla(265,50%,50%,0.15);
+  }
+  @media (max-width: 900px) {
+    section > div > div:last-child { grid-template-columns: 1fr !important; }
+    section > div > div:last-child > div:last-child { display: none !important; }
+  }
+</style>
+
+<script>
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  const visuals = document.querySelectorAll('.showcase-visual');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = (tab as HTMLElement).dataset.tab;
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      panels.forEach(p => (p as HTMLElement).style.display = 'none');
+      visuals.forEach(v => (v as HTMLElement).style.display = 'none');
+      const panel = document.getElementById(`panel-${target}`);
+      const visual = document.getElementById(`visual-${target}`);
+      if (panel) panel.style.display = 'block';
+      if (visual) visual.style.display = 'block';
+    });
+  });
+</script>

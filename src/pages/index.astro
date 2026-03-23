@@ -1,11 +1,49 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Features from '../components/Features.astro';
+import AppShowcase from '../components/AppShowcase.astro';
+import FAQ from '../components/FAQ.astro';
+import Footer from '../components/Footer.astro';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="S3 Photo&Video Gallery Manager – Your Data, Managed Beautifully" description="A fast, secure, and modern Android client for AWS S3 and S3-compatible cloud storage. All processing happens locally on your device.">
+  <Navbar />
+  <main>
+    <Hero />
+    <div class="gradient-divider" style="margin: 0 auto; max-width: 1200px; padding: 0 1.5rem;"></div>
+    <Features />
+    <div class="gradient-divider" style="margin: 0 auto; max-width: 1200px; padding: 0 1.5rem;"></div>
+    <AppShowcase />
+    <div class="gradient-divider" style="margin: 0 auto; max-width: 1200px; padding: 0 1.5rem;"></div>
+    <FAQ />
+    <Footer />
+  </main>
 </Layout>
+
+<script>
+  // Scroll Reveal using IntersectionObserver
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  // Observe all .reveal elements
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Trigger reveals already in view immediately (Astro scripts are deferred so DOM is ready)
+  document.querySelectorAll('.reveal').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight) {
+      el.classList.add('visible');
+    }
+  });
+</script>
