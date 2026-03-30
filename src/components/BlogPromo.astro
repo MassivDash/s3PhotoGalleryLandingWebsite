@@ -1,0 +1,111 @@
+---
+// src/components/BlogPromo.astro
+---
+<section id="about" class="reveal relative py-20 px-6 sm:px-12 lg:px-24 max-w-7xl mx-auto z-10">
+  <!-- Decorative Orbs -->
+  <div class="orb orb-purple" style="top: -10%; right: -5%; width: 300px; height: 300px;"></div>
+  <div class="orb orb-blue" style="bottom: -10%; left: -5%; width: 250px; height: 250px;"></div>
+
+  <!-- Main Card Container -->
+  <div class="glass-card rounded-[2rem] p-8 md:p-12 relative overflow-hidden">
+    <!-- Subtle Background Elements -->
+    <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[var(--accent-purple)] to-[var(--accent-blue)] opacity-10 blur-3xl rounded-full"></div>
+    <div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none"></div>
+
+    <div class="flex flex-col lg:flex-row gap-12 items-center lg:items-start relative z-10">
+      
+      <!-- About Me / Spaceout Section -->
+      <div class="flex-1 space-y-6">
+        <div class="section-badge">About the Dev</div>
+        
+        <!-- Header -->
+        <div class="space-y-2">
+          <h2 class="text-3xl md:text-5xl font-bold font-outfit tracking-tight">
+            <span class="text-[var(--text-primary)]">Spaceout</span> 
+            <span class="gradient-text text-2xl md:text-4xl block mt-1">Beyond Excelsior</span>
+          </h2>
+          <h3 class="text-lg text-[var(--accent-cyan)] font-medium">Software development, application and system architecture</h3>
+        </div>
+        
+        <!-- Bio -->
+        <p class="text-lg text-[var(--text-muted)] leading-relaxed">
+          Hello everybody 👋! My name is <strong>Luke</strong> and I am the creator and owner of <a href="https://spaceout.pl" target="_blank" rel="noopener noreferrer" class="text-[var(--accent-purple)] hover:text-[var(--accent-blue)] transition-colors font-medium">spaceout.pl</a>.
+        </p>
+        <p class="text-[var(--text-muted)] leading-relaxed">
+          Personally, I am a big geek with huge love for Star Wars, Marvel and DC comic books, Funk and 80s music. 
+          I take most of my design inspiration from offline experiences like going to art museums, galleries and working with other creative people on various projects. 
+          I also work with various Activist and NGO groups as a pro-bono designer and developer.
+        </p>
+        
+        <!-- CTA -->
+        <div class="pt-4 flex flex-wrap gap-4">
+          <a href="https://spaceout.pl" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2">
+            Visit My Blog
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Recent Posts Widget -->
+      <div class="lg:w-5/12 w-full space-y-6">
+        <div class="flex items-center justify-between">
+          <h3 class="text-2xl font-bold font-outfit">Recents posts</h3>
+          <a href="https://spaceout.pl/blog" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-[var(--accent-blue)] hover:text-[var(--accent-cyan)] transition-colors flex items-center gap-1">
+            See all
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        
+        <div class="space-y-4">
+          <!-- Post 1 -->
+          <a href="https://spaceout.pl/blog/the-rise-of-the-solo-dev-army" target="_blank" rel="noopener noreferrer" class="block p-5 rounded-xl border border-[var(--glass-border)] bg-[var(--bg-surface)] hover:border-[var(--accent-purple)] transition-all hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(0,0,0,0.1)] group">
+            <h4 class="font-outfit font-semibold text-lg leading-snug group-hover:text-[var(--accent-purple)] transition-colors line-clamp-2">
+              The Rise of the Solo Dev Army
+            </h4>
+            <p class="text-sm text-[var(--text-muted)] mt-2 line-clamp-1">AI Tools, The End of Collaboration, and the Future of Software Development</p>
+            <div class="mt-3 flex items-center text-xs text-[var(--text-muted)] font-medium">
+              <span class="bg-[var(--glass-border)] px-2 py-1 rounded text-[var(--accent-cyan)] shadow-sm">Post</span>
+              <span class="ml-3 flex items-center gap-1.5 opacity-80">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                7 min read
+              </span>
+            </div>
+          </a>
+
+          <!-- Post 2 -->
+          <a href="https://spaceout.pl/blog/great-correction-production-ai" target="_blank" rel="noopener noreferrer" class="block p-5 rounded-xl border border-[var(--glass-border)] bg-[var(--bg-surface)] hover:border-[var(--accent-purple)] transition-all hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(0,0,0,0.1)] group">
+            <h4 class="font-outfit font-semibold text-lg leading-snug group-hover:text-[var(--accent-purple)] transition-colors line-clamp-2">
+              The Great Correction - Why Production AI Left the LLM Bubble Behind
+            </h4>
+            <div class="mt-3 flex items-center text-xs text-[var(--text-muted)] font-medium">
+              <span class="bg-[var(--glass-border)] px-2 py-1 rounded text-[var(--accent-cyan)] shadow-sm">Post</span>
+              <span class="ml-3 flex items-center gap-1.5 opacity-80">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                6 min read
+              </span>
+            </div>
+          </a>
+          
+          <!-- Post 3 -->
+          <a href="https://spaceout.pl/blog/mcp-servers" target="_blank" rel="noopener noreferrer" class="block p-5 rounded-xl border border-[var(--glass-border)] bg-[var(--bg-surface)] hover:border-[var(--accent-purple)] transition-all hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(0,0,0,0.1)] group">
+            <h4 class="font-outfit font-semibold text-lg leading-snug group-hover:text-[var(--accent-purple)] transition-colors line-clamp-2">
+              MCP Servers
+            </h4>
+            <p class="text-sm text-[var(--text-muted)] mt-2 line-clamp-1">Uncover everything about MCP servers—from USB-C analogies to advanced protocol...</p>
+            <div class="mt-3 flex items-center text-xs text-[var(--text-muted)] font-medium">
+              <span class="bg-[var(--glass-border)] px-2 py-1 rounded text-[var(--accent-cyan)] shadow-sm">Post</span>
+              <span class="ml-3 flex items-center gap-1.5 opacity-80">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                6 min read
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
