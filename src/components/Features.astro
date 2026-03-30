@@ -41,46 +41,37 @@ const features = [
 ];
 ---
 
-<section id="features" style="position: relative; padding: 7rem 0; overflow: hidden;">
+<section id="features" class="relative py-28 overflow-hidden bg-[var(--bg-base)]">
 
   <!-- Subtle orb -->
-  <div class="orb orb-purple" style="width: 500px; height: 500px; bottom: -100px; right: -200px; opacity: 0.25;"></div>
+  <div class="orb orb-purple absolute w-[500px] h-[500px] -bottom-[100px] -right-[200px] opacity-25"></div>
 
-  <div style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1;">
+  <div class="max-w-[1200px] mx-auto px-6 relative z-10">
 
     <!-- Section Header -->
-    <div class="reveal" style="text-align: center; margin-bottom: 4rem;">
-      <div class="section-badge">⚡ Features</div>
-      <h2 style="font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.02em; margin: 0.5rem 0 1rem;">
+    <div class="reveal text-center mb-16">
+      <div class="section-badge inline-block px-4 py-1.5 rounded-full bg-[hsla(265,85%,65%,0.12)] border border-[hsla(265,85%,65%,0.25)] text-[hsl(265,85%,75%)] font-['Outfit',sans-serif] text-sm font-semibold tracking-wide uppercase mb-4">⚡ Features</div>
+      <h2 class="text-[clamp(2rem,4vw,3rem)] tracking-tight mt-2 mb-4 leading-tight font-extrabold text-[var(--text-primary)]">
         Everything You Need,<br/>
         <span class="gradient-text">Nothing You Don't.</span>
       </h2>
-      <p style="color: hsl(220,15%,60%); font-size: 1.1rem; max-width: 560px; margin: 0 auto; line-height: 1.7;">
+      <p class="text-slate-600 dark:text-slate-400 text-lg max-w-[560px] mx-auto leading-relaxed">
         Six pillars that make S3 Manager the most capable and beautiful cloud storage client on Android.
       </p>
     </div>
 
     <!-- Features Grid -->
-    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {features.map((f) => (
-        <div class={`feature-card reveal reveal-delay-${f.delay}`}>
+        <article class={`feature-card reveal reveal-delay-${f.delay} bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-2xl p-8 transition-transform duration-300 hover:-translate-y-1.5 hover:shadow-2xl`}>
           <!-- Icon -->
-          <div style="font-size: 2.8rem; margin-bottom: 1.25rem; line-height: 1;">{f.icon}</div>
+          <div class="text-[2.8rem] mb-5 leading-none" aria-hidden="true">{f.icon}</div>
           <!-- Title -->
-          <h3 style="font-size: 1.15rem; font-family: 'Outfit', sans-serif; font-weight: 700; margin: 0 0 0.75rem; color: hsl(220,20%,95%);">{f.title}</h3>
+          <h3 class="text-xl font-['Outfit',sans-serif] font-bold mb-3 text-[var(--text-primary)]">{f.title}</h3>
           <!-- Description -->
-          <p style="color: hsl(220,15%,60%); line-height: 1.7; margin: 0; font-size: 0.95rem;">{f.description}</p>
-        </div>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed m-0 text-base">{f.description}</p>
+        </article>
       ))}
     </div>
   </div>
 </section>
-
-<style>
-  @media (max-width: 900px) {
-    section > div > div:last-child { grid-template-columns: repeat(2, 1fr) !important; }
-  }
-  @media (max-width: 560px) {
-    section > div > div:last-child { grid-template-columns: 1fr !important; }
-  }
-</style>

@@ -1,0 +1,117 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Privacy Policy | S3 Manager" description="Privacy Policy for S3 Manager.">
+  <Navbar />
+
+  <div style="min-height: 100vh; padding-top: 68px; position: relative; overflow-x: hidden;">
+    <!-- Background orbs -->
+    <div class="orb orb-cyan" style="width: 400px; height: 400px; top: -60px; right: -120px; opacity: 0.25; position: fixed; pointer-events: none;"></div>
+    <div class="orb orb-purple" style="width: 350px; height: 350px; bottom: 50px; left: -100px; opacity: 0.2; position: fixed; pointer-events: none;"></div>
+
+    <div style="max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem 6rem; position: relative; z-index: 1;">
+      
+      <!-- Page Header -->
+      <div style="margin-bottom: 4rem; padding-bottom: 2rem; border-bottom: 1px solid hsla(260,50%,70%,0.12);">
+        <div class="section-badge" style="margin-bottom: 1rem;">🔒 Legal</div>
+        <h1 style="font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.02em; margin: 0 0 1rem; color: var(--text-primary);">
+          Privacy <span class="gradient-text">Policy.</span>
+        </h1>
+        <p style="color: hsl(220,15%,60%); font-size: 1.05rem; line-height: 1.7; max-width: 600px; margin: 0;">
+          Last Updated: March 2026
+        </p>
+      </div>
+
+      <!-- Content -->
+      <div class="glass-card document-content">
+        <h2>1. Introduction</h2>
+        <p>This Privacy Policy explains how S3 Manager ("the App", "we", "us", or "our") handles your information. Our primary philosophy is simple: <strong>Your data is your data.</strong> We do not collect, store, or share your personal information, your S3 credentials, or your files.</p>
+        
+        <h2>2. What Information Do We Collect?</h2>
+        <p><strong>None.</strong></p>
+        <p>S3 Manager does not collect, transmit, or store any personal data, analytics, crash logs, or telemetry on our servers.</p>
+        
+        <h2>3. How We Handle Your S3 Credentials and Data</h2>
+        <ul>
+          <li><strong>Local Storage Only:</strong> Your Access Keys, Secret Keys, and endpoint configurations are stored locally and securely on your device.</li>
+          <li><strong>Direct Connection:</strong> When you use the App, it communicates directly with the APIs of your chosen S3-compatible cloud provider (e.g., AWS, Backblaze, MinIO).</li>
+          <li><strong>No Intermediaries:</strong> Your files, photos, videos, and credentials are never routed through our servers. We have absolutely no access to your buckets or the data contained within them.</li>
+        </ul>
+        
+        <h2>4. Third-Party Services</h2>
+        <p>Because the App connects directly to your S3 provider, the privacy practices regarding your actual stored data and API requests are governed by your chosen provider (e.g., the AWS Privacy Notice).</p>
+        <p>If you download S3 Manager through an app store (such as Google Play), that store may collect standard installation analytics and crash data according to their own privacy policies.</p>
+        
+        <h2>5. Security</h2>
+        <p>The security of your data relies entirely on the security of the device you install the App on, and the permissions you grant via your S3 IAM credentials. We strongly advise users to:</p>
+        <ul>
+          <li>Use restricted IAM access keys that only grant the permissions absolutely necessary (e.g., <code>s3:ListBucket</code>, <code>s3:GetObject</code>, <code>s3:PutObject</code> for specific buckets).</li>
+          <li>Avoid using root account credentials.</li>
+          <li>Secure your device with a PIN, password, or biometric lock.</li>
+        </ul>
+        
+        <h2>6. Children's Privacy</h2>
+        <p>Since our App does not collect any personal information from any user, it inherently does not collect or solicit personal information from children under the age of 13.</p>
+        
+        <h2>7. Changes to This Privacy Policy</h2>
+        <p>We may update our Privacy Policy from time to time. Since we have no way to contact you (as we do not collect email addresses or push notification tokens), we encourage you to review this page periodically for any changes.</p>
+        
+        <h2>8. Contact Us</h2>
+        <p>If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact the developer or open an issue on the project repository.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <Footer />
+</Layout>
+
+<style>
+  .document-content {
+    border-radius: 1.25rem;
+    padding: 3rem;
+  }
+  .document-content h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 2rem 0 1rem;
+    color: hsl(220,20%,95%);
+    letter-spacing: -0.01em;
+  }
+  .document-content h2:first-child {
+    margin-top: 0;
+  }
+  .document-content p, .document-content li {
+    color: hsl(220,15%,65%);
+    line-height: 1.7;
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+  }
+  .document-content ul {
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+  }
+  .document-content ul li {
+    margin-bottom: 0.5rem;
+  }
+  .document-content strong {
+    color: hsl(220,20%,90%);
+  }
+  .document-content code {
+    background: hsla(265,85%,65%,0.15);
+    color: hsl(265,85%,75%);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9em;
+  }
+  @media (max-width: 768px) {
+    .document-content {
+      padding: 1.5rem;
+    }
+  }
+</style>

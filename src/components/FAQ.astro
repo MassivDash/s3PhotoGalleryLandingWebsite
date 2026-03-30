@@ -21,35 +21,40 @@ const faqs = [
 ];
 ---
 
-<section id="faq" style="position: relative; padding: 7rem 0; overflow: hidden;">
+<section id="faq" class="relative py-28 overflow-hidden bg-[var(--bg-base)]">
 
-  <div class="orb orb-purple" style="width: 400px; height: 400px; top: 50%; left: -150px; transform: translateY(-50%); opacity: 0.2;"></div>
+  <div class="orb orb-purple absolute w-[400px] h-[400px] top-1/2 -left-[150px] -translate-y-1/2 opacity-20 hidden md:block"></div>
 
-  <div style="max-width: 800px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1;">
+  <div class="max-w-[800px] mx-auto px-6 relative z-10">
 
     <!-- Header -->
-    <div class="reveal" style="text-align: center; margin-bottom: 4rem;">
-      <div class="section-badge">💬 FAQ</div>
-      <h2 style="font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.02em; margin: 0.5rem 0 1rem;">
-        Got Questions? <span class="gradient-text">We've Got Answers.</span>
+    <div class="reveal text-center mb-16">
+      <div class="section-badge inline-block px-4 py-1.5 rounded-full bg-[hsla(265,85%,65%,0.12)] border border-[hsla(265,85%,65%,0.25)] text-[hsl(265,85%,75%)] font-['Outfit',sans-serif] text-sm font-semibold tracking-wide uppercase mb-4">💬 FAQ</div>
+      <h2 class="text-[clamp(2rem,4vw,3rem)] tracking-tight mt-2 mb-4 leading-tight font-extrabold text-[var(--text-primary)]">
+        Got Questions? <br class="md:hidden" /><span class="gradient-text">We've Got Answers.</span>
       </h2>
     </div>
 
     <!-- FAQ Items -->
-    <div style="display: flex; flex-direction: column; gap: 1rem;">
+    <div class="flex flex-col gap-4">
       {faqs.map((faq, i) => (
-        <div class={`faq-item reveal reveal-delay-${i + 1}`} id={`faq-${i}`}>
-          <button class="faq-trigger" id={`trigger-${i}`} aria-expanded="false" aria-controls={`body-${i}`}>
+        <div class={`faq-item group reveal reveal-delay-${i + 1} bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-2xl overflow-hidden transition-colors duration-300 [&.open]:border-[hsla(265,85%,65%,0.4)]`} id={`faq-${i}`}>
+          <button 
+            class="faq-trigger w-full px-6 py-6 flex justify-between items-center cursor-pointer bg-transparent border-none text-[var(--text-primary)] font-['Outfit',sans-serif] font-semibold text-lg text-left gap-4 hover:text-[hsl(265,85%,80%)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-purple)]" 
+            id={`trigger-${i}`} 
+            aria-expanded="false" 
+            aria-controls={`body-${i}`}
+          >
             <span>{faq.q}</span>
-            <span class="faq-icon">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <span class="faq-icon flex-shrink-0 w-6 h-6 rounded-full border-2 border-[var(--glass-border)] flex items-center justify-center transition-all duration-300 text-[var(--accent-purple)] group-[.open]:rotate-45 group-[.open]:bg-gradient-to-br group-[.open]:from-[var(--accent-purple)] group-[.open]:to-[var(--accent-blue)] group-[.open]:text-white group-[.open]:border-transparent">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
                 <line x1="6" y1="1" x2="6" y2="11"/>
                 <line x1="1" y1="6" x2="11" y2="6"/>
               </svg>
             </span>
           </button>
-          <div class="faq-body" id={`body-${i}`} role="region" aria-labelledby={`trigger-${i}`}>
-            <p>{faq.a}</p>
+          <div class="faq-body max-h-0 overflow-hidden transition-all duration-400 ease-in-out px-6 group-[.open]:max-h-[500px] group-[.open]:pb-6" id={`body-${i}`} role="region" aria-labelledby={`trigger-${i}`}>
+            <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-base m-0">{faq.a}</p>
           </div>
         </div>
       ))}
@@ -67,13 +72,11 @@ const faqs = [
 
       // Close all
       document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
-      document.querySelectorAll('.faq-body').forEach(el => el.classList.remove('open'));
       document.querySelectorAll('.faq-trigger').forEach(el => el.setAttribute('aria-expanded', 'false'));
 
       // Open clicked if wasn't open
       if (!isOpen) {
         item?.classList.add('open');
-        body?.classList.add('open');
         trigger.setAttribute('aria-expanded', 'true');
       }
     });

@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "rsync": "rsync -avz -e ssh dist/ startupwise@s19.mydevil.net:/usr/home/startupwise/domains/s3manager.spaceout.pl/public_nodejs/public/ --delete"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.2",

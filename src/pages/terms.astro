@@ -1,0 +1,105 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Terms of Service | S3 Manager" description="Terms of Service for S3 Manager.">
+  <Navbar />
+
+  <div style="min-height: 100vh; padding-top: 68px; position: relative; overflow-x: hidden;">
+    <!-- Background orbs -->
+    <div class="orb orb-cyan" style="width: 400px; height: 400px; top: -60px; right: -120px; opacity: 0.25; position: fixed; pointer-events: none;"></div>
+    <div class="orb orb-purple" style="width: 350px; height: 350px; bottom: 50px; left: -100px; opacity: 0.2; position: fixed; pointer-events: none;"></div>
+
+    <div style="max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem 6rem; position: relative; z-index: 1;">
+      
+      <!-- Page Header -->
+      <div style="margin-bottom: 4rem; padding-bottom: 2rem; border-bottom: 1px solid hsla(260,50%,70%,0.12);">
+        <div class="section-badge" style="margin-bottom: 1rem;">⚖️ Legal</div>
+        <h1 style="font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.02em; margin: 0 0 1rem; color: var(--text-primary);">
+          Terms of <span class="gradient-text">Service.</span>
+        </h1>
+        <p style="color: hsl(220,15%,60%); font-size: 1.05rem; line-height: 1.7; max-width: 600px; margin: 0;">
+          Last Updated: March 2026
+        </p>
+      </div>
+
+      <!-- Content -->
+      <div class="glass-card document-content">
+        <h2>1. Acceptance of Terms</h2>
+        <p>By downloading, accessing, or using the S3 Manager application ("the App"), you agree to be bound by these Terms of Service. If you do not agree, do not use the App.</p>
+        
+        <h2>2. Description of Service</h2>
+        <p>S3 Manager is a client application that allows users to manage, view, upload, and interact with files stored on their own Amazon S3 buckets or any compatible S3 storage provider (such as Backblaze B2, DigitalOcean Spaces, MinIO, etc.).</p>
+        
+        <h2>3. User Responsibilities & Data Ownership</h2>
+        <ul>
+          <li><strong>Bring Your Own Storage:</strong> The App does not provide cloud storage. You must provide your own S3-compatible storage and credentials to use the App.</li>
+          <li><strong>Your Data:</strong> You retain full ownership and responsibility for all files, media, and data you access or manage through the App. S3 Manager does not claim any ownership of your data.</li>
+          <li><strong>Credentials:</strong> You are solely responsible for maintaining the confidentiality and security of your Access Keys, Secret Keys, and any other credentials. We strongly recommend using limited-permission IAM roles (such as restricting access to specific buckets) rather than providing root or full-access keys.</li>
+        </ul>
+        
+        <h2>4. No Server-Side Access or Collection</h2>
+        <p>S3 Manager operates solely as a client interface on your device. Your S3 credentials and data are communicated directly between your device and your chosen S3 provider. The App's developers do not have access to your credentials, buckets, or files, nor are they routed through any intermediary servers owned by us.</p>
+        
+        <h2>5. Third-Party Services</h2>
+        <p>The App interacts with third-party service providers (e.g., Amazon Web Services, Backblaze). Your use of these services is governed by their respective Terms of Service and Privacy Policies. S3 Manager is not responsible for any actions, downtimes, or data loss caused by these third-party services.</p>
+        
+        <h2>6. Disclaimer of Warranties</h2>
+        <p>The App is provided "as is" and "as available" without any warranties of any kind, whether express or implied. We do not guarantee that the App will be free of errors, bugs, or interruptions. You use the App at your own risk.</p>
+        
+        <h2>7. Limitation of Liability</h2>
+        <p>To the maximum extent permitted by law, the developer of S3 Manager shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, use, goodwill, or other intangible losses, resulting from data loss, unauthorized access to your files, or any issue arising from your use of the App.</p>
+        
+        <h2>8. Modifications to the App and Terms</h2>
+        <p>We reserve the right to modify or discontinue the App at any time. We may also revise these Terms of Service from time to time. Continued use of the App after any modifications indicates your acceptance of the revised terms.</p>
+        
+        <h2>9. Contact</h2>
+        <p>If you have any questions or concerns about these Terms of Service, please contact the developer or open an issue on the project repository.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <Footer />
+</Layout>
+
+<style>
+  .document-content {
+    border-radius: 1.25rem;
+    padding: 3rem;
+  }
+  .document-content h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 2rem 0 1rem;
+    color: hsl(220,20%,95%);
+    letter-spacing: -0.01em;
+  }
+  .document-content h2:first-child {
+    margin-top: 0;
+  }
+  .document-content p, .document-content li {
+    color: hsl(220,15%,65%);
+    line-height: 1.7;
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+  }
+  .document-content ul {
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+  }
+  .document-content ul li {
+    margin-bottom: 0.5rem;
+  }
+  .document-content strong {
+    color: hsl(220,20%,90%);
+  }
+  @media (max-width: 768px) {
+    .document-content {
+      padding: 1.5rem;
+    }
+  }
+</style>
