@@ -1,6 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
+/* Tailwind v4 defaults `dark:` to @media (prefers-color-scheme: dark), which
+   ignores the .dark class the theme toggle actually sets on <html> — so
+   dark: utilities silently followed the OS/browser preference instead of the
+   user's chosen theme, fighting the --bg-base/--text-primary vars below
+   (which do respect .dark). This ties dark: to the same class. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ============================================================
    CUSTOM CSS PROPERTIES (Design Tokens)
    ============================================================ */
