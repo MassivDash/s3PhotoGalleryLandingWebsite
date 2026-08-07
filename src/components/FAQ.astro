@@ -4,11 +4,11 @@
 const faqs = [
   {
     q: "How do I connect to my bucket?",
-    a: "You simply need an Access Key ID and Secret Access Key from your cloud provider. Advanced options let you specify a custom endpoint or region for non-AWS providers like Backblaze B2 or MinIO."
+    a: "Enter your Access Key ID and Secret Access Key on the login screen. For AWS, generate these from the IAM console. For Backblaze or MinIO, use the advanced options to specify a custom endpoint."
   },
   {
     q: "I only have access to a specific bucket. Will this work?",
-    a: "Yes! If your IAM user lacks the 'ListAllMyBuckets' permission, you can explicitly set your 'Target Bucket' in the advanced login options to bypass bucket listing entirely."
+    a: "Yes. If your IAM user lacks the ListAllMyBuckets permission, set the Target Bucket and Region in the Advanced Options on the login screen. S3 Manager will connect directly to that bucket."
   },
   {
     q: "How much does it cost?",
@@ -16,7 +16,11 @@ const faqs = [
   },
   {
     q: "Where is my data processed?",
-    a: "Every interaction happens locally on your device. We do not track, process, or proxy your files or credentials. The app connects directly to your S3 provider using the official AWS Kotlin SDK."
+    a: "All processing happens locally on your device. S3 Manager communicates directly with your storage provider using the official AWS Kotlin SDK. We never see your credentials or files."
+  },
+  {
+    q: "Which storage providers are supported?",
+    a: "AWS S3 works out of the box. Any S3-compatible provider (Backblaze B2, MinIO, Cloudflare R2, and others) is supported by specifying a custom endpoint in the Advanced Options."
   }
 ];
 ---
@@ -72,11 +76,13 @@ const faqs = [
 
       // Close all
       document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+      document.querySelectorAll('.faq-body').forEach(el => el.classList.remove('open'));
       document.querySelectorAll('.faq-trigger').forEach(el => el.setAttribute('aria-expanded', 'false'));
 
       // Open clicked if wasn't open
       if (!isOpen) {
         item?.classList.add('open');
+        body?.classList.add('open');
         trigger.setAttribute('aria-expanded', 'true');
       }
     });
