@@ -15,12 +15,12 @@ import Footer from '../components/Footer.astro';
     <div style="max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem 6rem; position: relative; z-index: 1;">
       
       <!-- Page Header -->
-      <div style="margin-bottom: 4rem; padding-bottom: 2rem; border-bottom: 1px solid hsla(260,50%,70%,0.12);">
+      <div style="margin-bottom: 4rem; padding-bottom: 2rem; border-bottom: 1px solid var(--glass-border);">
         <div class="section-badge" style="margin-bottom: 1rem;">⚖️ Legal</div>
         <h1 style="font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.02em; margin: 0 0 1rem; color: var(--text-primary);">
           Terms of <span class="gradient-text">Service.</span>
         </h1>
-        <p style="color: hsl(220,15%,60%); font-size: 1.05rem; line-height: 1.7; max-width: 600px; margin: 0;">
+        <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; max-width: 600px; margin: 0;">
           Last Updated: March 2026
         </p>
       </div>
@@ -75,14 +75,14 @@ import Footer from '../components/Footer.astro';
     font-size: 1.6rem;
     font-weight: 700;
     margin: 2rem 0 1rem;
-    color: hsl(220,20%,95%);
+    color: var(--text-primary);
     letter-spacing: -0.01em;
   }
   .document-content h2:first-child {
     margin-top: 0;
   }
   .document-content p, .document-content li {
-    color: hsl(220,15%,65%);
+    color: var(--text-muted);
     line-height: 1.7;
     font-size: 1.05rem;
     margin-bottom: 1rem;
@@ -95,7 +95,7 @@ import Footer from '../components/Footer.astro';
     margin-bottom: 0.5rem;
   }
   .document-content strong {
-    color: hsl(220,20%,90%);
+    color: var(--text-primary);
   }
   @media (max-width: 768px) {
     .document-content {

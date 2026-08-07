@@ -11,13 +11,48 @@
   --bg-card: hsl(230, 20%, 100%);
   --accent-purple: hsl(265, 85%, 55%);
   --accent-blue: hsl(215, 90%, 50%);
-  --accent-cyan: hsl(190, 90%, 45%);
+  /* hsl(190,90%,45%) — the original brand cyan — was 2.26:1 as text on this
+     background. Darkened to hit AA (4.5:1); orb/decorative cyan usages are
+     unaffected since they hardcode their own hsl() rather than using this var. */
+  --accent-cyan: hsl(190, 90%, 28%);
+  --accent-purple-hover: hsl(265, 75%, 38%);
+  --chip-bg: hsla(190, 90%, 28%, 0.10);
+  --chip-border: hsla(190, 90%, 28%, 0.30);
   --text-primary: hsl(230, 25%, 15%);
   --text-muted: hsl(230, 15%, 40%);
   --glass-bg: hsla(0, 0%, 100%, 0.65);
-  --glass-border: hsla(260, 50%, 40%, 0.15);
+  /* Darkened from the original hsla(260,50%,40%,0.15) — that was ~1.3:1 against
+     the page background, invisible in light mode. This clears 3:1 (non-text UI contrast). */
+  --glass-border: hsla(258, 30%, 20%, 0.55);
   --glow-purple: hsla(265, 85%, 55%, 0.25);
   --glow-blue: hsla(215, 90%, 50%, 0.20);
+
+  /* Badge / pill tokens (used by .section-badge and tag chips) */
+  --badge-text: hsl(265, 75%, 38%);
+  --badge-bg: hsla(265, 85%, 55%, 0.10);
+  --badge-border: hsla(265, 75%, 38%, 0.35);
+
+  /* Status tokens (changelog New / Improved / Fixed) */
+  --status-success: hsl(142, 75%, 27%);
+  --status-success-bg: hsla(142, 75%, 27%, 0.08);
+  --status-success-border: hsla(142, 75%, 27%, 0.30);
+  --status-info: hsl(215, 85%, 40%);
+  --status-info-bg: hsla(215, 85%, 40%, 0.08);
+  --status-info-border: hsla(215, 85%, 40%, 0.30);
+  --status-warning: hsl(32, 85%, 32%);
+  --status-warning-bg: hsla(32, 85%, 32%, 0.08);
+  --status-warning-border: hsla(32, 85%, 32%, 0.30);
+
+  /* Changelog release-tag tokens */
+  --tag-purple: hsl(265, 75%, 38%);
+  --tag-purple-bg: hsla(265, 75%, 38%, 0.10);
+  --tag-purple-border: hsla(265, 75%, 38%, 0.35);
+  --tag-green: hsl(142, 75%, 27%);
+  --tag-green-bg: hsla(142, 75%, 27%, 0.10);
+  --tag-green-border: hsla(142, 75%, 27%, 0.35);
+  --tag-blue: hsl(215, 85%, 38%);
+  --tag-blue-bg: hsla(215, 85%, 38%, 0.10);
+  --tag-blue-border: hsla(215, 85%, 38%, 0.35);
 }
 
 :root.dark {
@@ -28,12 +63,39 @@
   --accent-purple: hsl(265, 85%, 65%);
   --accent-blue: hsl(215, 90%, 60%);
   --accent-cyan: hsl(190, 90%, 55%);
+  --accent-purple-hover: hsl(265, 85%, 80%);
+  --chip-bg: hsla(190, 90%, 55%, 0.12);
+  --chip-border: hsla(190, 90%, 55%, 0.25);
   --text-primary: hsl(220, 20%, 95%);
   --text-muted: hsl(220, 15%, 60%);
   --glass-bg: hsla(230, 30%, 18%, 0.55);
   --glass-border: hsla(260, 50%, 70%, 0.15);
   --glow-purple: hsla(265, 85%, 65%, 0.35);
   --glow-blue: hsla(215, 90%, 60%, 0.30);
+
+  --badge-text: hsl(265, 85%, 75%);
+  --badge-bg: hsla(265, 85%, 65%, 0.12);
+  --badge-border: hsla(265, 85%, 65%, 0.25);
+
+  --status-success: hsl(143, 70%, 60%);
+  --status-success-bg: hsla(143, 70%, 60%, 0.06);
+  --status-success-border: hsla(143, 70%, 60%, 0.2);
+  --status-info: hsl(215, 90%, 70%);
+  --status-info-bg: hsla(215, 90%, 70%, 0.06);
+  --status-info-border: hsla(215, 90%, 70%, 0.2);
+  --status-warning: hsl(38, 90%, 65%);
+  --status-warning-bg: hsla(38, 90%, 65%, 0.06);
+  --status-warning-border: hsla(38, 90%, 65%, 0.2);
+
+  --tag-purple: hsl(265, 85%, 65%);
+  --tag-purple-bg: hsla(265, 85%, 65%, 0.10);
+  --tag-purple-border: hsla(265, 85%, 65%, 0.25);
+  --tag-green: hsl(143, 70%, 45%);
+  --tag-green-bg: hsla(143, 70%, 45%, 0.10);
+  --tag-green-border: hsla(143, 70%, 45%, 0.25);
+  --tag-blue: hsl(215, 90%, 60%);
+  --tag-blue-bg: hsla(215, 90%, 60%, 0.10);
+  --tag-blue-border: hsla(215, 90%, 60%, 0.25);
 }
 
 /* ============================================================
@@ -41,6 +103,17 @@
    ============================================================ */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+
+/* ============================================================
+   ANCHOR SCROLL OFFSET
+   The navbar is fixed at 68px tall, so jumping to any #id target
+   (e.g. the navbar's FAQ link) would otherwise land the section
+   right under it, hiding its heading. Give every anchor target
+   breathing room above it equal to the navbar height.
+   ============================================================ */
+[id] {
+  scroll-margin-top: 88px;
+}
 
 body {
   background-color: var(--bg-base);
@@ -237,7 +310,7 @@ h1, h2, h3, h4, h5, h6 {
   text-align: left;
   gap: 1rem;
 }
-.faq-trigger:hover { color: hsl(265, 85%, 80%); }
+.faq-trigger:hover { color: var(--accent-purple-hover); }
 .faq-icon {
   flex-shrink: 0;
   width: 24px;
@@ -294,9 +367,9 @@ h1, h2, h3, h4, h5, h6 {
   display: inline-block;
   padding: 0.35rem 1.1rem;
   border-radius: 9999px;
-  background: hsla(265, 85%, 65%, 0.12);
-  border: 1px solid hsla(265, 85%, 65%, 0.25);
-  color: hsl(265, 85%, 75%);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  color: var(--badge-text);
   font-family: 'Outfit', sans-serif;
   font-size: 0.85rem;
   font-weight: 600;
