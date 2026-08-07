@@ -6,10 +6,26 @@ import Footer from '../components/Footer.astro';
 // Changelog data — newest first
 const releases = [
   {
-    version: "1.3.0",
-    date: "2026-03-19",
+    version: "1.3.1",
+    date: "2026-08-07",
     tag: "Latest",
     tagVariant: "purple",
+    changes: {
+      new: [],
+      improved: [
+        "More consistent full-screen (edge-to-edge) display of the status and navigation bars across Android versions",
+        "Reduced memory usage when loading cached video thumbnails, for smoother scrolling",
+      ],
+      fixed: [
+        "Fixed inconsistent status/navigation bar appearance on the crash screen",
+      ]
+    }
+  },
+  {
+    version: "1.3.0",
+    date: "2026-03-19",
+    tag: "Stable",
+    tagVariant: "green",
     changes: {
       new: [
         "Multi-file upload — select and upload multiple files simultaneously from the device gallery",
