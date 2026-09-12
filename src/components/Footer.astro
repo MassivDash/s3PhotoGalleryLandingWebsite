@@ -1,5 +1,12 @@
 ---
 // Footer Component
+import { platforms, type PlatformConfig } from '../config/platforms';
+
+interface Props {
+  platform?: PlatformConfig;
+}
+
+const { platform = platforms.android } = Astro.props;
 ---
 
 <footer class="relative overflow-hidden pt-20 pb-10 bg-[var(--bg-base)]">
@@ -22,7 +29,7 @@
           <span class="font-['Outfit',sans-serif] font-bold text-lg text-[var(--text-primary)] group-hover:text-[var(--accent-purple)] transition-colors">S3 Photo&amp;Video Manager</span>
         </a>
         <p class="text-[var(--text-primary)] dark:text-slate-300 leading-relaxed text-sm max-w-[280px] m-0">
-          The most beautiful and capable S3 cloud storage client for Android. Privacy-first, with all processing done locally on your device.
+          The most beautiful and capable S3 cloud storage client for {platform.clientDescriptor}. Privacy-first, with all processing done locally on your device.
         </p>
       </div>
 
@@ -33,7 +40,13 @@
           <li><a href="/#features" class="text-[var(--text-primary)] font-medium hover:text-[var(--accent-purple)] dark:text-slate-300 dark:hover:text-[#b084f5] no-underline text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--accent-purple)] rounded-xs">Features</a></li>
           <li><a href="/#showcase" class="text-[var(--text-primary)] font-medium hover:text-[var(--accent-purple)] dark:text-slate-300 dark:hover:text-[#b084f5] no-underline text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--accent-purple)] rounded-xs">App</a></li>
           <li><a href="/#faq" class="text-[var(--text-primary)] font-medium hover:text-[var(--accent-purple)] dark:text-slate-300 dark:hover:text-[#b084f5] no-underline text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--accent-purple)] rounded-xs">FAQ</a></li>
-          <li><a href="/#download" class="text-[var(--text-primary)] font-medium hover:text-[var(--accent-purple)] dark:text-slate-300 dark:hover:text-[#b084f5] no-underline text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--accent-purple)] rounded-xs">Google Play</a></li>
+          <li>
+            {platform.comingSoon ? (
+              <span class="text-[var(--text-primary)] dark:text-slate-300 text-sm opacity-60">{platform.storeShortLabel} (Coming Soon)</span>
+            ) : (
+              <a href={platform.storeUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--text-primary)] font-medium hover:text-[var(--accent-purple)] dark:text-slate-300 dark:hover:text-[#b084f5] no-underline text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--accent-purple)] rounded-xs">{platform.storeShortLabel}</a>
+            )}
+          </li>
         </ul>
       </div>
 

@@ -4,12 +4,16 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  keywords?: string;
 }
 
-const { 
-  title = "S3 Photo&Video Gallery Manager – Your Data, Managed Beautifully", 
-  description = "A fast, secure, and modern Android client for AWS S3 and S3-compatible cloud storage."
+const {
+  title = "S3 Photo&Video Gallery Manager – Your Data, Managed Beautifully",
+  description = "A fast, secure, and modern Android client for AWS S3 and S3-compatible cloud storage.",
+  keywords = "S3 Photo Video Gallery Manager, Android, AWS S3, Backblaze B2, MinIO, Cloudflare R2, cloud storage, file manager, photo gallery"
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -21,12 +25,14 @@ const {
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="S3 Photo Video Gallery Manager, Android, AWS S3, Backblaze B2, MinIO, Cloudflare R2, cloud storage, file manager, photo gallery" />
+    <meta name="keywords" content={keywords} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
     <meta property="og:type" content="website" />
     <script is:inline>
       if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {

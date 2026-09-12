@@ -2,14 +2,32 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import PlatformIcon from '../components/PlatformIcon.astro';
 
-// Changelog data — newest first
-const releases = [
+// Android changelog data — newest first
+const androidReleases = [
+  {
+    version: "1.4.0",
+    date: "2026-09-12",
+    tag: "Latest",
+    tagVariant: "purple",
+    changes: {
+      new: [
+        "Foreground Service Uploads — large file and multi-photo uploads now execute reliably in a dedicated Android foreground service with persistent status notification, preventing upload interruptions when leaving the app or turning off the screen",
+      ],
+      improved: [
+        "Background upload queue resilience and upload status indicators",
+      ],
+      fixed: [
+        "Fixed transfer cancellation when switching apps during large video uploads",
+      ]
+    }
+  },
   {
     version: "1.3.1",
     date: "2026-08-07",
-    tag: "Latest",
-    tagVariant: "purple",
+    tag: "Stable",
+    tagVariant: "green",
     changes: {
       new: [],
       improved: [
@@ -107,7 +125,7 @@ const releases = [
 ];
 ---
 
-<Layout title="Changelog | S3 Manager" description="Release history, updates, and bug fixes for S3 Manager.">
+<Layout title="Changelog | S3 Manager" description="Release history, updates, and bug fixes for S3 Manager, on Android and Apple." keywords="S3 Manager changelog, release notes, Android, Apple, iOS">
   <Navbar />
 
   <div style="min-height: 100vh; padding-top: 68px; position: relative; overflow-x: hidden;">
@@ -119,7 +137,7 @@ const releases = [
     <div style="max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem 6rem; position: relative; z-index: 1;">
 
       <!-- Page Header -->
-      <div style="margin-bottom: 4rem; padding-bottom: 2rem; border-bottom: 1px solid var(--glass-border);">
+      <div style="margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--glass-border);">
         <div class="section-badge" style="margin-bottom: 1rem;">📋 Changelog</div>
         <h1 style="font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.02em; margin: 0 0 1rem;">
           What's <span class="gradient-text">New.</span>
@@ -129,10 +147,16 @@ const releases = [
         </p>
       </div>
 
-      <!-- Timeline -->
-      <div style="position: relative;">
+      <!-- Platform Tabs -->
+      <div class="changelog-tabs" role="tablist" aria-label="Choose platform changelog">
+        <button type="button" class="changelog-tab active" id="tab-android" role="tab" aria-selected="true" aria-controls="panel-android" data-platform="android"><PlatformIcon id="android" /> Android</button>
+        <button type="button" class="changelog-tab" id="tab-apple" role="tab" aria-selected="false" aria-controls="panel-apple" tabindex="-1" data-platform="apple"><PlatformIcon id="apple" /> Apple</button>
+      </div>
 
-        {releases.map((release, ri) => (
+      <!-- Android Timeline -->
+      <div id="panel-android" role="tabpanel" aria-labelledby="tab-android" style="position: relative;">
+
+        {androidReleases.map((release, ri) => (
           <div class="release-block" id={`v${release.version}`}>
 
             <!-- Version header -->
@@ -209,6 +233,17 @@ const releases = [
 
       </div>
 
+      <!-- Apple Timeline (not released yet) -->
+      <div id="panel-apple" role="tabpanel" aria-labelledby="tab-apple" hidden>
+        <div class="glass-card" style="border-radius: 1.25rem; padding: 3rem 2rem; text-align: center;">
+          <div style="font-size: 2.5rem; margin-bottom: 1rem;">🍎</div>
+          <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.3rem; font-weight: 700; margin: 0 0 0.5rem; color: var(--text-primary);">No Apple releases yet</h3>
+          <p style="color: var(--text-muted); margin: 0; font-size: 0.95rem; max-width: 420px; margin: 0 auto;">
+            The native Swift app for iPhone and iPad is still in development. Release history will show up here once it's published on the App Store.
+          </p>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -216,6 +251,38 @@ const releases = [
 </Layout>
 
 <style>
+  .changelog-tabs {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 9999px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    margin-bottom: 2.5rem;
+  }
+  .changelog-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.25rem;
+    border-radius: 9999px;
+    border: none;
+    background: transparent;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .changelog-tab:hover {
+    color: var(--text-primary);
+  }
+  .changelog-tab.active {
+    color: #fff;
+    background: linear-gradient(135deg, hsl(265,85%,65%), hsl(215,90%,60%));
+  }
+
   .release-block {
     position: relative;
   }
@@ -269,3 +336,28 @@ const releases = [
     margin-top: 0.55rem;
   }
 </style>
+
+<script>
+  const tabs = document.querySelectorAll('.changelog-tab');
+
+  function showTab(platform: string | null) {
+    tabs.forEach((tab) => {
+      const isActive = tab.getAttribute('data-platform') === platform;
+      tab.classList.toggle('active', isActive);
+      tab.setAttribute('aria-selected', String(isActive));
+      tab.setAttribute('tabindex', isActive ? '0' : '-1');
+    });
+    document.getElementById('panel-android')?.toggleAttribute('hidden', platform !== 'android');
+    document.getElementById('panel-apple')?.toggleAttribute('hidden', platform !== 'apple');
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => showTab(tab.getAttribute('data-platform')));
+  });
+
+  // Default to the visitor's remembered platform preference, if any.
+  try {
+    const stored = localStorage.getItem('platformPref');
+    if (stored === 'apple') showTab('apple');
+  } catch (e) {}
+</script>

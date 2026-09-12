@@ -1,5 +1,12 @@
 ---
 // FAQ Section Component
+import { platforms, type PlatformConfig } from '../config/platforms';
+
+interface Props {
+  platform?: PlatformConfig;
+}
+
+const { platform = platforms.android } = Astro.props;
 
 const faqs = [
   {
@@ -16,7 +23,9 @@ const faqs = [
   },
   {
     q: "Where is my data processed?",
-    a: "All processing happens locally on your device. S3 Manager communicates directly with your storage provider using the official AWS Kotlin SDK. We never see your credentials or files.",
+    a: platform.id === 'android'
+      ? "All processing happens locally on your device. S3 Manager communicates directly with your storage provider using the official AWS Kotlin SDK. We never see your credentials or files."
+      : "All processing happens locally on your device. S3 Manager communicates directly with your storage provider — the same privacy model as our Android app. We never see your credentials or files.",
   },
   {
     q: "Which storage providers are supported?",

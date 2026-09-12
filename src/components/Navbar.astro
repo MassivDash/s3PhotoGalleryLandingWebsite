@@ -1,5 +1,13 @@
 ---
 // Navbar Component
+import { platforms, type PlatformConfig } from '../config/platforms';
+import PlatformIcon from './PlatformIcon.astro';
+
+interface Props {
+  platform?: PlatformConfig;
+}
+
+const { platform = platforms.android } = Astro.props;
 ---
 <nav class="navbar fixed top-0 inset-x-0 z-[999] bg-[var(--glass-bg)] border-b border-[var(--glass-border)] transition-colors duration-300 backdrop-blur-[24px]">
   <div class="max-w-[1200px] mx-auto px-6 h-[68px] flex items-center justify-between">
@@ -10,18 +18,36 @@
     </a>
 
     <!-- Desktop Nav Links -->
-    <div id="nav-links" class="hidden md:flex items-center gap-8">
+    <div id="nav-links" class="hidden md:flex items-center gap-5">
       <a href="/#showcase" class="nav-link text-[var(--text-muted)] text-[0.95rem] font-medium no-underline transition-colors duration-200 hover:text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-purple)] rounded-xs">Why S3</a>
       <a href="/#gallery" class="nav-link text-[var(--text-muted)] text-[0.95rem] font-medium no-underline transition-colors duration-200 hover:text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-purple)] rounded-xs">Gallery</a>
       <a href="/#features" class="nav-link text-[var(--text-muted)] text-[0.95rem] font-medium no-underline transition-colors duration-200 hover:text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-purple)] rounded-xs">Features</a>
       <a href="/docs" class="nav-link text-[var(--text-muted)] text-[0.95rem] font-medium no-underline transition-colors duration-200 hover:text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-purple)] rounded-xs">Docs</a>
       <a href="/changelog" class="nav-link text-[var(--text-muted)] text-[0.95rem] font-medium no-underline transition-colors duration-200 hover:text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-purple)] rounded-xs">Changelog</a>
       <a href="/#faq" class="nav-link text-[var(--text-muted)] text-[0.95rem] font-medium no-underline transition-colors duration-200 hover:text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-purple)] rounded-xs">FAQ</a>
-      <a href="https://play.google.com/store/apps/details?id=com.spaceghost.s3manager&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn-primary py-2.5 px-6 text-sm font-semibold inline-flex items-center rounded-full hover:scale-105 transition-transform" aria-label="Download on Google Play">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.18 23.76c.3.17.64.24.99.2l12.6-7.27-2.83-2.83-10.76 9.9zM.32 1.1C.12 1.42 0 1.83 0 2.33v19.34c0 .5.12.91.32 1.23l.07.06 10.83-10.83v-.25L.39 1.04l-.07.06zM20.55 10.38l-3.06-1.77-3.17 3.17 3.17 3.17 3.09-1.78c.88-.51.88-1.34-.03-1.79zM4.18.24L16.77 7.5 13.94 10.33 3.18.43C3.48.26 3.88.27 4.18.44z"/></svg>
-        Google Play
-      </a>
-      
+      <!-- Platform Switcher -->
+      <div class="platform-switch" role="group" aria-label="Choose platform">
+        <a href="/" data-platform="android" class:list={["platform-switch-btn", { active: platform.id === 'android' }]} aria-current={platform.id === 'android' ? 'page' : undefined}><PlatformIcon id="android" /> Android</a>
+        <a href="/apple" data-platform="apple" class:list={["platform-switch-btn", { active: platform.id === 'apple' }]} aria-current={platform.id === 'apple' ? 'page' : undefined}><PlatformIcon id="apple" /> Apple</a>
+      </div>
+
+      {platform.comingSoon ? (
+        <span class="btn-primary btn-disabled py-2.5 px-5 text-sm font-semibold inline-flex items-center rounded-full" aria-disabled="true" title={`${platform.storeName} — Coming Soon`}>
+          <PlatformIcon id="apple" size={15} />
+          {platform.storeShortLabel}
+          <span class="coming-soon-pill">Soon</span>
+        </span>
+      ) : (
+        <a href={platform.storeUrl} target="_blank" rel="noopener noreferrer" class="btn-primary py-2.5 px-5 text-sm font-semibold inline-flex items-center rounded-full hover:scale-105 transition-transform" aria-label={platform.storeCtaLabel}>
+          {platform.id === 'apple' ? (
+            <PlatformIcon id="apple" size={15} />
+          ) : (
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.18 23.76c.3.17.64.24.99.2l12.6-7.27-2.83-2.83-10.76 9.9zM.32 1.1C.12 1.42 0 1.83 0 2.33v19.34c0 .5.12.91.32 1.23l.07.06 10.83-10.83v-.25L.39 1.04l-.07.06zM20.55 10.38l-3.06-1.77-3.17 3.17 3.17 3.17 3.09-1.78c.88-.51.88-1.34-.03-1.79zM4.18.24L16.77 7.5 13.94 10.33 3.18.43C3.48.26 3.88.27 4.18.44z"/></svg>
+          )}
+          {platform.storeShortLabel}
+        </a>
+      )}
+
       <!-- Theme Toggle -->
       <button id="theme-toggle" aria-label="Toggle dark mode" class="bg-transparent border-none cursor-pointer text-[var(--text-primary)] p-2 flex items-center justify-center transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[var(--accent-purple)] rounded-full">
         <svg class="hidden-in-light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -49,15 +75,68 @@
       <a href="/docs" class="nav-link text-[var(--text-primary)] text-base font-medium no-underline py-2 border-b border-[var(--glass-border)]">Docs</a>
       <a href="/changelog" class="nav-link text-[var(--text-primary)] text-base font-medium no-underline py-2 border-b border-[var(--glass-border)]">Changelog</a>
       <a href="/#faq" class="nav-link text-[var(--text-primary)] text-base font-medium no-underline py-2 border-b border-[var(--glass-border)]">FAQ</a>
-      <a href="https://play.google.com/store/apps/details?id=com.spaceghost.s3manager&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn-primary py-2.5 px-6 mt-2 text-sm font-semibold inline-flex items-center justify-center rounded-full">
-        Google Play
-      </a>
+
+      <!-- Platform Switcher (mobile) -->
+      <div class="platform-switch mt-1" role="group" aria-label="Choose platform">
+        <a href="/" data-platform="android" class:list={["platform-switch-btn", { active: platform.id === 'android' }]} aria-current={platform.id === 'android' ? 'page' : undefined}><PlatformIcon id="android" /> Android</a>
+        <a href="/apple" data-platform="apple" class:list={["platform-switch-btn", { active: platform.id === 'apple' }]} aria-current={platform.id === 'apple' ? 'page' : undefined}><PlatformIcon id="apple" /> Apple</a>
+      </div>
+
+      {platform.comingSoon ? (
+        <span class="btn-primary btn-disabled py-2.5 px-6 mt-2 text-sm font-semibold inline-flex items-center justify-center rounded-full" aria-disabled="true">
+          {platform.storeShortLabel}
+          <span class="coming-soon-pill">Soon</span>
+        </span>
+      ) : (
+        <a href={platform.storeUrl} target="_blank" rel="noopener noreferrer" class="btn-primary py-2.5 px-6 mt-2 text-sm font-semibold inline-flex items-center justify-center rounded-full">
+          {platform.storeShortLabel}
+        </a>
+      )}
   </div>
 </nav>
 
 <style is:global>
   :root:not(.dark) .hidden-in-light { display: none; }
   :root.dark .hidden-in-dark { display: none; }
+</style>
+
+<style>
+  .platform-switch {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 9999px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+  }
+  .platform-switch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text-muted);
+    transition: background 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+  }
+  .platform-switch-btn:hover {
+    color: var(--text-primary);
+  }
+  .platform-switch-btn.active {
+    color: #fff;
+    background: linear-gradient(135deg, hsl(265,85%,65%), hsl(215,90%,60%));
+  }
+  #mobile-menu .platform-switch {
+    justify-content: center;
+  }
+  #mobile-menu .platform-switch-btn {
+    flex: 1;
+    justify-content: center;
+  }
 </style>
 
 <script>
@@ -77,6 +156,15 @@
         menu.classList.add('hidden');
         menu.classList.remove('flex');
         toggle?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Platform Switcher — remember explicit choice so the auto-detect
+  // redirect on the landing pages doesn't fight the user afterwards.
+  document.querySelectorAll('.platform-switch-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-platform');
+      if (target) localStorage.setItem('platformPref', target);
     });
   });
 

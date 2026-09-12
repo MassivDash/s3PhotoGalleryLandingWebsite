@@ -8,23 +8,28 @@ import AppShowcase from '../components/AppShowcase.astro';
 import FAQ from '../components/FAQ.astro';
 import BlogPromo from '../components/BlogPromo.astro';
 import Footer from '../components/Footer.astro';
+import PlatformRedirect from '../components/PlatformRedirect.astro';
+import { platforms } from '../config/platforms';
+
+const platform = platforms.android;
 ---
 
-<Layout title="S3 Photo&Video Gallery Manager – Your Data, Managed Beautifully" description="A fast, secure, and modern Android client for AWS S3 and S3-compatible cloud storage. All processing happens locally on your device.">
-  <Navbar />
+<Layout title={platform.metaTitle} description={platform.metaDescription} keywords={platform.metaKeywords}>
+  <PlatformRedirect current="android" />
+  <Navbar platform={platform} />
   <main>
-    <Hero />
+    <Hero platform={platform} />
     <div class="gradient-divider" style="margin: 0 auto; max-width: 1200px; padding: 0 1.5rem;"></div>
     <AppShowcase />
     <div class="gradient-divider" style="margin: 0 auto; max-width: 1200px; padding: 0 1.5rem;"></div>
-    <Gallery />
+    <Gallery platform={platform} />
     <div class="gradient-divider" style="margin: 0 auto; max-width: 1200px; padding: 0 1.5rem;"></div>
-    <Features />
+    <Features platform={platform} />
     <div class="gradient-divider" style="margin: 0 auto; max-width: 1200px; padding: 0 1.5rem;"></div>
-    <FAQ />
+    <FAQ platform={platform} />
     <div class="gradient-divider" style="margin: 0 auto; max-width: 1200px; padding: 0 1.5rem;"></div>
     <BlogPromo />
-    <Footer />
+    <Footer platform={platform} />
   </main>
 </Layout>
 

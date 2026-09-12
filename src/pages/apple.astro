@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Features from '../components/Features.astro';
+import Gallery from '../components/Gallery.astro';
+import AppShowcase from '../components/AppShowcase.astro';
+import FAQ from '../components/FAQ.astro';
+import BlogPromo from '../components/BlogPromo.astro';
+import Footer from '../components/Footer.astro';
+import PlatformRedirect from '../components/PlatformRedirect.astro';
+import { platforms } from '../config/platforms';
+
+const platform = platforms.apple;
+---
+
+<Layout title={platform.metaTitle} description={platform.metaDescription} keywords={platform.metaKeywords}>
+  <PlatformRedirect current="apple" />
+  <Navbar platform={platform} />
+  <main>
+    <Hero platform={platform} />
+    <div class="gradient-divider" style="margin: 0 auto; max-width: 1200px; padding: 0 1.5rem;"></div>
+    <AppShowcase />
+    <div class="gradient-divider" style="margin: 0 auto; max-width: 1200px; padding: 0 1.5rem;"></div>
+    <Gallery platform={platform} />
+    <div class="gradient-divider" style="margin: 0 auto; max-width: 1200px; padding: 0 1.5rem;"></div>
+    <Features platform={platform} />
+    <div class="gradient-divider" style="margin: 0 auto; max-width: 1200px; padding: 0 1.5rem;"></div>
+    <FAQ platform={platform} />
+    <div class="gradient-divider" style="margin: 0 auto; max-width: 1200px; padding: 0 1.5rem;"></div>
+    <BlogPromo />
+    <Footer platform={platform} />
+  </main>
+</Layout>
+
+<script>
+  // Scroll Reveal using IntersectionObserver
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  // Observe all .reveal elements
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Trigger reveals already in view immediately (Astro scripts are deferred so DOM is ready)
+  document.querySelectorAll('.reveal').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight) {
+      el.classList.add('visible');
+    }
+  });
+</script>

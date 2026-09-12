@@ -1,0 +1,27 @@
+---
+interface Props {
+  current: 'android' | 'apple';
+}
+const { current } = Astro.props;
+---
+<script is:inline define:vars={{ current }}>
+  (function () {
+    try {
+      var stored = localStorage.getItem('platformPref');
+      var target = stored;
+
+      if (!target) {
+        var ua = navigator.userAgent || '';
+        var isAppleUA = /iPhone|iPad|iPod|Macintosh|Mac OS X/.test(ua) && !/Windows/.test(ua);
+        target = isAppleUA ? 'apple' : 'android';
+        localStorage.setItem('platformPref', target);
+      }
+
+      if (target !== current) {
+        window.location.replace(target === 'apple' ? '/apple' : '/');
+      }
+    } catch (e) {
+      // localStorage unavailable (private mode, etc.) — stay put, no redirect.
+    }
+  })();
+</script>

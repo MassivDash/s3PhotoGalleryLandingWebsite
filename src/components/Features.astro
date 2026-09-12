@@ -1,44 +1,13 @@
 ---
 // Features Section Component
+import { platforms, type PlatformConfig } from '../config/platforms';
 
-const features = [
-  {
-    icon: "🌐",
-    title: "Universal Compatibility",
-    description: "Connects right out-of-the-box to AWS S3, with custom endpoints for Backblaze B2, self-hosted MinIO, Cloudflare R2, and any S3-compatible provider — your bucket, your rules, no lock-in.",
-    delay: "1"
-  },
-  {
-    icon: "🔒",
-    title: "Privacy Focused & Secure",
-    description: "Zero intermediate servers. The app talks directly to your storage provider using the official AWS Kotlin SDK — the same class of tooling behind enterprise-grade systems. Your credentials never leave your device.",
-    delay: "2"
-  },
-  {
-    icon: "🖼️",
-    title: "Media First Experience",
-    description: "Built for your memories. High-performance photo zooming, native video playback with ExoPlayer, and EXIF orientation support — all smoothly paginated.",
-    delay: "3"
-  },
-  {
-    icon: "📁",
-    title: "Complete File Management",
-    description: "Browse folders, upload multiple files simultaneously, create directories, and delete items with ease. Full control of your cloud storage.",
-    delay: "4"
-  },
-  {
-    icon: "🔍",
-    title: "Advanced Filtering & Search",
-    description: "Sort by date, name, or size. Filter by target bucket, specific folders, and even specific years using a smooth, intuitive bottom-sheet UI.",
-    delay: "5"
-  },
-  {
-    icon: "✨",
-    title: "Premium Design Ecosystem",
-    description: "Built entirely with Jetpack Compose. Enjoy dynamic colors, glassmorphic UI elements, smooth transitions, and a flawless dark mode from day one.",
-    delay: "6"
-  }
-];
+interface Props {
+  platform?: PlatformConfig;
+}
+
+const { platform = platforms.android } = Astro.props;
+const features = platform.features.map((f, i) => ({ ...f, delay: String(i + 1) }));
 ---
 
 <section id="features" class="relative py-28 overflow-hidden bg-[var(--bg-base)]">
@@ -55,8 +24,8 @@ const features = [
         Everything You Need,<br/>
         <span class="gradient-text">Nothing You Don't.</span>
       </h2>
-      <p class="text-slate-600 dark:text-slate-400 text-lg max-w-[560px] mx-auto leading-relaxed">
-        Six pillars that make S3 Manager the most capable, secure, and beautiful cloud storage client on Android.
+      <p class="text-[var(--text-muted)] text-lg max-w-[560px] mx-auto leading-relaxed">
+        {platform.featuresIntro}
       </p>
     </div>
 
@@ -69,7 +38,7 @@ const features = [
           <!-- Title -->
           <h3 class="text-xl font-['Outfit',sans-serif] font-bold mb-3 text-[var(--text-primary)]">{f.title}</h3>
           <!-- Description -->
-          <p class="text-slate-600 dark:text-slate-400 leading-relaxed m-0 text-base">{f.description}</p>
+          <p class="text-[var(--text-muted)] leading-relaxed m-0 text-base">{f.description}</p>
         </article>
       ))}
     </div>
